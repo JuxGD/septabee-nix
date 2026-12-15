@@ -30,7 +30,7 @@ let
   src = fetchurl {
     url = "https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${package}.7z";
     hash =
-      if ( offline == true ) then "sha256-O5GyIUrADKja6zmCyvN5vJCvHkwqVEVlNG5v4uEjpq9w="
+      if ( offline == true ) then "sha256-1O5GyIUrADKj6zmCyvN5vJCvHkwqVEVlNG5v4uEjpq9w="
       else "sha256-8KIn1UOX5Ag07DFF6yaEX87tdepC+ANFN5m4kzrnsfs=";
   };
 in
