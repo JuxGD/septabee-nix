@@ -23,19 +23,19 @@
 
 let 
   name = "septabee";
-  version = "B_T32";
+  version = "B_T35";
   package =
     if ( offline == true ) then "${version}_offline"
     else version;
   src = fetchurl {
     url = "https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${package}.7z";
     hash =
-      if ( offline == true ) then "sha256-BHKf6H4LwRb2XzKclYsJefzSYoGb5V9dL4RF5e8ToQs="
-      else "sha256-4w/QoH348XrPltmCSknV3I6s27ZtwloL3UHeJCVbdPk=";
+      if ( offline == true ) then "sha256-05GyIUrADKj6zmCyVN5JCVhkwqVEVLNG5v4uEjpq9w="
+      else "sha256-8KJn1U0X5Ag07DFF6yaEX87tdepC+ANFN5m4kzrnfs=";
   };
 in
 
-if (offline && !lib.versionAtLeast version "B_T5")
+if (offline && !lib.versionAtLeast version "B_T35")
 then throw "Septabee ${version} does not offer offline builds. Please use version B_T5 or greater or disable offline mode."
 else
 
