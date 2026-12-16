@@ -23,15 +23,15 @@
 
 let 
   name = "septabee";
-  version = "B_T34";
+  version = "B_T35";
   package =
     if ( offline == true ) then "${version}_offline"
     else version;
   src = fetchurl {
     url = "https://downloads.septabee.com/SEPTABEE_DOWNLOADS/septabee_linux_${package}.7z";
     hash =
-      if ( offline == true ) then "sha256-I96Xtf3kX/8ywUWJAxC+AAukRiosgu0R6IB8fRdi++k="
-      else "sha256-9dK61WGVC0kRVsTwV1CAMJkTjART+YDiiBVttsN7XNM=";
+      if ( offline == true ) then "sha256-O5GyIUrADKj6zmCyvN5vJCvHkwqVEVlNG5v4uEjpq9w="
+      else "sha256-8KIn1UOX5Ag07DFF6yaEX87tdepC+ANFN5m4kzrnsfs=";
   };
 in
 
