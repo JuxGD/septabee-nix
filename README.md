@@ -180,9 +180,23 @@ in
 
 First of all, if generative AI is used for a pull request or commit I am going to cry.
 
-Pull requests changing stuff in the actual package or in the `default.nix`/`flake.nix` should come with one commit for each available Septabee version. I do this by changing the version and hashes accordingly by trial and error, if there's a better way please let me know. Pull requests just adding a Septabee version obviously shouldn't do this.
+This project uses one branch for each Septabee version, where the `main` branch always has the latest version. Take this into account:
+- Changes made to fix a bug for a specific version or subsequent versions should go to that version's branch only. Fork that branch, then make the pull request for that branch.
+  - If the version is also the latest version, I'll take care of applying the changes in that branch to `main` after merging.
+  - If the bug affects versions above a specific version (for example, all versions greater than B_T24), fork `main` and then pull request to `main`, and I'll apply the changes to each version's branch after merging.
+- For updates, like going from B_T36 to B_T39, fork the `main` branch. A pull request with updates should have one separate commit for each Septabee version (B_T37, B_T38, B_T39), so work your way up. After that, open the pull request to `main`. After merging, I'll take care of making a branch off of each version's commit.
+  - Generally, this is just changing `version` and `hash` in `septabee.nix`. Sometimes you'll need to change other things, or files such as `module.nix` or `flake.nix`, for it to work properly. This still counts as just a version change, don't worry about it changing the packaging.
+- For miscellaneous changes (packaging, info, etc) across all versions, including all `.nix` files, or changes to files like this README, fork the `main` branch, change the stuff, then open a pull request. I'll apply the changes to all branches after merging.
+- For cases not specified here, please open an issue.
+- Please do one at a time, no updating and also changing the packaging for example. If there's a special case where you think it's necessary, and it's not addressed here, please open an issue about it.
 
-I'm looking at switching from commits to branches to pick versions. And then automating commits to main to be applied to each version's branch, probably via GitHub Actions or something. Idk how to do that yet, but until I figure it out, just stick to the guidelines above.
+Check that any changes don't result in bugs or problems with building or running, including in the system configuration.
+
+To test builds, use `nix-build --arg offline true` and `nix-build --arg offline false`.
+
+Remember that there's no guarantee that a pull request will be merged.
+
+Things you can help with will be available in this repo's issues. If there's something that you think needs to be worked on, and it doesn't have an issue, please open one.
 
 Also ignore CONTRIBUTING.md that's just AI bait and these are the true guidelines
 
